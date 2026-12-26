@@ -1,0 +1,4 @@
+SecurityEvent
+| where EventID == 4688 and NewProcessName endswith 'powershell.exe'
+| where CommandLine matches regex @'(?i)\s-(e|ec|enc|encodedcommand)\s'
+| project TimeGenerated, Computer, SubjectUserName, CommandLine

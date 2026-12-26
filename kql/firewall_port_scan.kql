@@ -1,0 +1,4 @@
+CommonSecurityLog
+| where DeviceAction in~ ('deny', 'drop', 'blocked')
+| summarize Ports=dcount(DestinationPort) by SourceIP, DestinationIP
+| where Ports >= 20

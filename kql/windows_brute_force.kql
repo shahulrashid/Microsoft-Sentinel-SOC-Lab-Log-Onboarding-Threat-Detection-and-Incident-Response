@@ -1,0 +1,4 @@
+SecurityEvent
+| where EventID == 4625
+| summarize Failures=count() by TargetUserName, Computer
+| where Failures >= 10

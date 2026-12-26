@@ -1,0 +1,3 @@
+PayrollApp_CL
+| parse RawData with EventTime:datetime " app=" App " user=" User " src=" SrcIp " action=" Action " result=" Result
+| project TimeGenerated, EventTime, App, User, SrcIp, Action, Result

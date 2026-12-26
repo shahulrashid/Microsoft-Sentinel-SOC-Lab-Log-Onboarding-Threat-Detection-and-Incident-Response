@@ -1,0 +1,76 @@
+{
+  "version": "Notebook/1.0",
+  "items": [
+    {
+      "type": 1,
+      "name": "head",
+      "content": {
+        "json": "## SOC weekly report (last 7 days)"
+      }
+    },
+    {
+      "type": 3,
+      "name": "Incidents by severity",
+      "content": {
+        "version": "KqlItem/1.0",
+        "title": "Incidents by severity",
+        "query": "SecurityIncident | summarize arg_max(TimeGenerated, *) by IncidentNumber | summarize Incidents=count() by Severity",
+        "size": 0,
+        "timeContext": {
+          "durationMs": 604800000
+        },
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces",
+        "visualization": "piechart"
+      }
+    },
+    {
+      "type": 3,
+      "name": "Noisiest rules",
+      "content": {
+        "version": "KqlItem/1.0",
+        "title": "Noisiest rules",
+        "query": "SecurityAlert | summarize Alerts=dcount(SystemAlertId) by AlertName | order by Alerts desc",
+        "size": 0,
+        "timeContext": {
+          "durationMs": 604800000
+        },
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces",
+        "visualization": "barchart"
+      }
+    },
+    {
+      "type": 3,
+      "name": "Billable GB by table",
+      "content": {
+        "version": "KqlItem/1.0",
+        "title": "Billable GB by table",
+        "query": "Usage | where IsBillable | summarize GB=sum(Quantity)/1000 by DataType | order by GB desc",
+        "size": 0,
+        "timeContext": {
+          "durationMs": 604800000
+        },
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces",
+        "visualization": "barchart"
+      }
+    },
+    {
+      "type": 3,
+      "name": "Last event per table",
+      "content": {
+        "version": "KqlItem/1.0",
+        "title": "Last event per table",
+        "query": "union withsource=T SecurityEvent, Syslog, CommonSecurityLog, PayrollApp_CL | summarize LastSeen=max(TimeGenerated) by T",
+        "size": 0,
+        "timeContext": {
+          "durationMs": 604800000
+        },
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces",
+        "visualization": "table"
+      }
+    }
+  ]
+}

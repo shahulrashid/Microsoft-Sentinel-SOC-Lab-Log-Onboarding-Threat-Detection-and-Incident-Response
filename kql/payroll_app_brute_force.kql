@@ -1,0 +1,4 @@
+PayrollApp
+| where Result == 'fail'
+| summarize Failures=count() by SrcIp, User
+| where Failures >= 10
